@@ -28,7 +28,6 @@ if [ "$MODE" = "TUN" ]; then
     # 设置 TUN 模式的具体配置
     cat > /etc/sing-box/tun/nftables.conf <<EOF
 # 清除现有的 nftables 规则并应用新的配置
-flush ruleset
 table inet filter {
     chain input { type filter hook input priority 0; policy accept; }
     chain forward { type filter hook forward priority 0; policy accept; }
@@ -40,7 +39,6 @@ EOF
     nft -f /etc/sing-box/tun/nftables.conf
 
     # 持久化防火墙规则
-    nft list ruleset > /etc/nftables.conf
 
     echo "TUN 模式的防火墙规则已应用。"
 else

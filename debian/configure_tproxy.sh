@@ -143,7 +143,6 @@ EOF
     nft -f /etc/sing-box/nft/nftables.conf
 
     # 持久化防火墙规则
-    nft list ruleset > /etc/nftables.conf
 
     echo "TProxy 模式的防火墙规则已应用。"
 else

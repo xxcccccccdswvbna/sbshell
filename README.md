@@ -10,7 +10,7 @@ TUN / TProxy 双模, 菜单命令 `sb`。
 ## 一键安装
 
 ```bash
-bash <(curl -sL https://ghfast.top/https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/sbshall.sh)
+bash <(curl -sL https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/sbshall.sh)
 ```
 
 初始化结束后输入 `sb` 进入菜单。防火墙仅支持 nftables。
