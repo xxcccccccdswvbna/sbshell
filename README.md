@@ -1,64 +1,47 @@
-# Sbshell
-⚠️⚠️请注意禁止搬运到中国大陆，请遵守属地法律法律⚠️⚠️  
-Sbshell 是一款针对 官方sing-box 的辅助运行脚本，旨在让官方sing-box更方便使用：
+# Sbshell (重启维护版)
 
-- **系统支持**：支持系统为Debian/Ubuntu/Armbian以及OpenWrt。
-- **客户端运行**：客户端保持 sing-box 以官方裸核形式运行，追求极致精简与性能。
-- **服务端运行**：支持服务端配置搭建使用，使用方法自行google油管教程和翻阅sing-box官方文档。
-- **双模支持**：兼容 TUN 和 TProxy 模式，可随时一键切换，灵活适应不同需求。
-- **版本管理**：支持一键切换稳定版与测试版内核，检测并更新至最新版本，操作简单高效。
-- **灵活配置**：支持手动输入后端地址、订阅链接、配置文件链接，并可设置默认值，提升使用效率。
-- **订阅管理**：支持手动更新、定时自动更新，确保订阅和配置始终保持最新。
-- **启动控制**：支持手动启动、停止和开机自启管理，操作直观。
-- **网络配置**：内置网络配置模块，可快速修改系统 IP、网关和 DNS，自动提示是否需要调整。
-- **便捷命令**：集成常用命令，避免手动查找与复制的繁琐。
-- **在线更新**：支持脚本在线更新，始终保持最新版本。
-- **面板更新**：支持clash系面板在线更新/切换。
+sing-box 辅助运行脚本, 支持 Debian/Ubuntu/Armbian 与 OpenWrt,
+TUN / TProxy 双模, 菜单命令 `sb`。
 
+> 本仓库由 qljsyph/sbshell fork 重启维护: 上游停更后, 脚本下载源
+> 改回本仓库, 内核改用 **reF1nd 增强分支** (支持 `providers`
+> 原生订阅, 不用后端转换)。请遵守属地法律法规。
 
-## 设备支持：
+## 一键安装
 
-目前支持系统为deiban/ubuntu/armbian以及openwrt！
-
-## 一键脚本：(请自行安装curl和bash，如果缺少的话)
+```bash
+bash <(curl -sL https://ghfast.top/https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/sbshall.sh)
 ```
-bash <(curl -sL https://ghfast.top/https://raw.githubusercontent.com/qljsyph/sbshell/refs/heads/main/sbshall.sh)
+
+初始化结束后输入 `sb` 进入菜单。防火墙仅支持 nftables。
+
+## 内核 (reF1nd 增强分支)
+
+安装脚本自动从 reF1nd/sing-box-releases 下载最新稳定版内核
+(OpenWrt 用 musl 包, Debian 用 glibc 包, aarch64 自动选 arm64),
+直连失败自动走 gh-proxy 镜像。手动下载示例 (aarch64 OpenWrt):
+
+```bash
+curl -fsSL -o /tmp/sb.tar.gz https://github.com/reF1nd/sing-box-releases/releases/download/v1.14.11-reF1nd/sing-box-1.14.11-reF1nd-linux-arm64-musl.tar.gz
+tar -xzf /tmp/sb.tar.gz -C /tmp && cp /tmp/sing-box-*/sing-box /usr/bin/sing-box
 ```
-- 初始化运行结束，输入“**sb**”进入菜单
-- 目前支持系统为deiban/ubuntu/armbian/openwrt。  
-- 防火墙仅支持nftables，不支持iptables。
-- 非openwrt并使用2.1.2之前版本的用户想要升级并且使用1.12.X版本内核建议卸载重装
 
-### 系统信息自动显示美化脚本： 
+## 设置订阅
+
+装好后一条命令填订阅 (providers 原生订阅, 每12小时自动更新):
+
+```bash
+bash /etc/sing-box/scripts/set_subscription.sh '你的订阅链接'
 ```
-bash <(curl -sL https://gh-proxy.com/https://raw.githubusercontent.com/qljsyph/DPInfo-script/refs/heads/main/auto-sysinfo.sh)
-```
-  执行后每次进入ssh会自动显示很多必要信息！
-  仓库：  
-  https://github.com/qljsyph/DPInfo-script
 
-## 适配配置文件：
+不带参数运行会提示输入。已有带 providers 的配置只换链接;
+没有则下载模板 `config_template/config_ref1nd_tproxy.json`
+生成配置, 旧配置自动备份为 `config.json.bak`, 校验通过后自动重启。
+原来的后端转换方式 (菜单里的手动输入) 保留可用。
 
-### 发行版1.12:
-fakeiptrpoxy:
-https://raw.githubusercontent.com/qljsyph/sbshell/refs/heads/main/config_template/config_fakeiptrpoxy12.json
+## 启动 / 停止 / 更新
 
-fakeiptun:
-https://raw.githubusercontent.com/qljsyph/sbshell/refs/heads/main/config_template/config_fakeiptun12.json
-
-tproxy:
-https://raw.githubusercontent.com/qljsyph/sbshell/refs/heads/main/config_template/config_trpoxy12.json
-
-### 发行版1.11：  
-tproxy：  
-https://gh-proxy.com/https://raw.githubusercontent.com/qljsyph/sbshell/refs/heads/main/config_template/config_tproxy.json  
-
-tun：  
-https://gh-proxy.com/https://raw.githubusercontent.com/qljsyph/sbshell/refs/heads/main/config_template/config_tun.json  
-
-## 其他问题：
-
-**请查看[wiki](https://github.com/qljsyph/sbshell/wiki)**  
-**网络优化功能不懂的不要使用会影响游戏性**
-
-
+- 菜单: `sb`
+- OpenWrt: `/etc/init.d/sing-box start|stop|restart`
+- Debian: `systemctl start|stop|restart sing-box`
+- 更新脚本: 菜单里选"更新脚本"; 更新内核: 重跑安装脚本或菜单内核选项

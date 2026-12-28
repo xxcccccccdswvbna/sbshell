@@ -22,12 +22,13 @@ if ! grep -qi 'openwrt' /etc/os-release; then
 fi
 
 # 脚本的URL基础路径
-BASE_URL="https://ghfast.top/https://raw.githubusercontent.com/qljsyph/sbshell/refs/heads/main/openwrt"
+BASE_URL="https://ghfast.top/https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/openwrt"
                                
 # 脚本列表
 SCRIPTS=(
     "check_environment.sh"     # 检查系统环境
     "install_singbox.sh"       # 安装 Sing-box
+    "set_subscription.sh"     # 设置订阅(providers)
     "manual_input.sh"          # 手动输入配置
     "manual_update.sh"         # 手动更新配置
     "auto_update.sh"           # 自动更新配置

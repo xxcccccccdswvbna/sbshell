@@ -9,43 +9,25 @@ NC='\033[0m' # 无颜色
 if command -v sing-box &> /dev/null; then
     echo -e "${CYAN}sing-box 已安装，跳过安装步骤${NC}"
 else
-    # 添加官方 GPG 密钥和仓库
-    sudo mkdir -p /etc/apt/keyrings
-    sudo curl -fsSL https://sing-box.app/gpg.key -o /etc/apt/keyrings/sagernet.asc
-    sudo chmod a+r /etc/apt/keyrings/sagernet.asc
-    echo "Types: deb
-URIs: https://deb.sagernet.org/
-Suites: *
-Components: *
-Enabled: yes
-Signed-By: /etc/apt/keyrings/sagernet.asc
-" | sudo tee /etc/apt/sources.list.d/sagernet.sources > /dev/null
-
-    # 始终更新包列表
-    echo "正在更新包列表，请稍候..."
-    sudo apt-get update -qq > /dev/null 2>&1
-
-    # 选择安装稳定版或测试版
-    while true; do
-        read -rp "请选择安装版本(1: 稳定版, 2: 测试版): " version_choice
-        case $version_choice in
-            1)
-                echo "安装稳定版..."
-                sudo apt-get install sing-box -yq > /dev/null 2>&1
-                echo "安装已完成"
-                break
-                ;;
-            2)
-                echo "安装测试版..."
-                sudo apt-get install sing-box-beta -yq > /dev/null 2>&1
-                echo "安装已完成"
-                break
-                ;;
-            *)
-                echo -e "${RED}无效的选择，请输入 1 或 2。${NC}"
-                ;;
-        esac
-    done
+    # 内核: reF1nd 增强分支 (支持 providers 订阅), 取最新稳定版, 失败回退固定版
+    case "$(uname -m)" in
+        aarch64|arm64) ARCH=arm64 ;;
+        x86_64) ARCH=amd64 ;;
+        armv7l) ARCH=armv7 ;;
+        *) ARCH="" ;;
+    esac
+    TAG=$(curl -fsSL https://api.github.com/repos/reF1nd/sing-box-releases/releases/latest 2>/dev/null | grep -oE '"tag_name": *"[^"]+"' | head -1 | cut -d'"' -f4)
+    [ -z "$TAG" ] && TAG="v1.14.11-reF1nd"
+    VER="${TAG#v}"
+    URL="https://github.com/reF1nd/sing-box-releases/releases/download/$TAG/sing-box-$VER-linux-$ARCH-glibc.tar.gz"
+    echo "下载内核: $URL"
+    if [ -n "$ARCH" ] && { curl -fsSL -o /tmp/sing-box.tar.gz "$URL" || curl -fsSL -o /tmp/sing-box.tar.gz "https://gh-proxy.com/$URL"; }; then
+        tar -xzf /tmp/sing-box.tar.gz -C /tmp
+        sudo cp /tmp/sing-box-*/sing-box /usr/bin/sing-box
+        sudo chmod +x /usr/bin/sing-box
+        rm -rf /tmp/sing-box.tar.gz /tmp/sing-box-*/
+        sudo mkdir -p /etc/sing-box
+    fi
 
     if command -v sing-box &> /dev/null; then
         sing_box_version=$(sing-box version | grep 'sing-box version' | awk '{print $3}')
