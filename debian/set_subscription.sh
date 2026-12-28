@@ -21,8 +21,12 @@ mkdir -p /etc/sing-box
 # 已有配置且含 providers: 只替换订阅链接; 否则下载模板生成
 if [ -f "$CONFIG" ] && grep -q '"providers"' "$CONFIG"; then
     cp "$CONFIG" "$CONFIG.bak"
-    ESCAPED=$(printf '%s' "$SUB_URL" | sed 's/[&|]/\\&/g')
-    sed -i "s|\"url\": \"http[^\"]*\"|\"url\": \"$ESCAPED\"|" "$CONFIG"
+    # 只替换 providers 段内的 url, 避免误伤 urltest/rule_set 等其他 url 行
+    awk -v url="$SUB_URL" '
+        /"providers"/ { inprov=1 }
+        inprov && !done && /"url": "http/ { sub(/"url": "http[^"]*"/, "\"url\": \"" url "\""); done=1 }
+        { print }
+    ' "$CONFIG" > "$CONFIG.tmp" && mv "$CONFIG.tmp" "$CONFIG"
     echo -e "${CYAN}已更新订阅链接 (旧配置备份为 config.json.bak)${NC}"
 else
     [ -f "$CONFIG" ] && cp "$CONFIG" "$CONFIG.bak"
