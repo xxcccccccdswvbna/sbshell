@@ -6,7 +6,7 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 CONFIG="/etc/sing-box/config.json"
-TEMPLATE_URL="https://gh-proxy.com/https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/config_template/config_ref1nd_tproxy.json"
+TEMPLATE_URL="https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/config_template/config_ref1nd_tproxy.json"
 
 SUB_URL="$1"
 if [ -z "$SUB_URL" ]; then

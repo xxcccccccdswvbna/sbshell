@@ -20,7 +20,7 @@ NC='\033[0m'
 SCRIPT_DIR="/etc/sing-box/scripts"
 INITIALIZED_FILE="$SCRIPT_DIR/.initialized"
 ROLE_FILE="$SCRIPT_DIR/.role"
-BASE_URL="https://gh-proxy.com/https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/debian"
+BASE_URL="https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/debian"
 ROLE="" # 运行角色: client 或 server
 
 # 脚本功能列表，按功能分组
