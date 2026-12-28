@@ -23,6 +23,7 @@ if [ -f "$CONFIG" ] && grep -q '"providers"' "$CONFIG"; then
     cp "$CONFIG" "$CONFIG.bak"
     # 只替换 providers 段内的 url, 避免误伤 urltest/rule_set 等其他 url 行
     awk -v url="$SUB_URL" '
+        BEGIN { gsub(/&/, "\\\\&", url) }
         /"providers"/ { inprov=1 }
         inprov && !done && /"url": "http/ { sub(/"url": "http[^"]*"/, "\"url\": \"" url "\""); done=1 }
         { print }
