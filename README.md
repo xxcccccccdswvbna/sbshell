@@ -45,3 +45,17 @@ bash /etc/sing-box/scripts/set_subscription.sh '你的订阅链接'
 - OpenWrt: `/etc/init.d/sing-box start|stop|restart`
 - Debian: `systemctl start|stop|restart sing-box`
 - 更新脚本: 菜单里选"更新脚本"; 更新内核: 重跑安装脚本或菜单内核选项
+
+## 卸载 / 清理失败安装
+
+菜单里选"卸载/清理", 或直接跑 (GitHub 直连):
+
+```bash
+# OpenWrt
+curl -sL -o /tmp/uninstall.sh https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/openwrt/uninstall.sh && bash /tmp/uninstall.sh
+# Debian/Armbian
+curl -sL -o /tmp/uninstall.sh https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/debian/uninstall.sh && bash /tmp/uninstall.sh
+```
+
+会停服务、清 nft 规则与策略路由、删 /etc/sing-box、cron、sb 命令和内核;
+加 `-y` 跳过确认, 加 `--keep-kernel` 保留 sing-box 内核。

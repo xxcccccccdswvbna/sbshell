@@ -37,6 +37,7 @@ SCRIPTS=(
     "start_singbox.sh"         # 手动启动 Sing-box
     "stop_singbox.sh"          # 手动停止 Sing-box
     "clean_nft.sh"             # 清理 nftables 规则
+    "uninstall.sh"             # 卸载/清理
     "set_defaults.sh"          # 设置默认配置
     "commands.sh"              # 常用命令
     "switch_mode.sh"           # 切换代理模式
@@ -169,6 +170,7 @@ show_menu() {
     echo -e "${GREEN}8. 常用命令${NC}"
     echo -e "${GREEN}9. 更新脚本${NC}"
     echo -e "${GREEN}10. 更新控制面板${NC}"
+    echo -e "${GREEN}11. 卸载/清理${NC}"
     echo -e "${GREEN}0. 退出${NC}"
     echo -e "${CYAN}=======================================${NC}"
 }
@@ -207,6 +209,9 @@ handle_choice() {
             ;;
         10)
             bash "$SCRIPT_DIR/update_ui.sh"
+            ;;
+        11)
+            bash "$SCRIPT_DIR/uninstall.sh"
             ;;
         0)
             exit 0

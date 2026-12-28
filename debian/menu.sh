@@ -56,6 +56,7 @@ SCRIPTS=(
     "check_environment.sh"     # 检查系统环境
     "set_network.sh"           # 配置网络接口
     "clean_nft.sh"             # 清理 nftables 规则
+    "uninstall.sh"             # 卸载/清理
     "kernel.sh"                # 更换/管理系统内核
     "optimize.sh"              # 网络性能优化
     "set_defaults.sh"          # 设置脚本默认参数
@@ -265,6 +266,7 @@ show_client_menu() {
     echo -e "${WHITE}12. 常用命令${NC}"
     echo -e "${WHITE}13. 更换XanMod内核${NC}"
     echo -e "${WHITE}14. 网络优化${NC}"
+    echo -e "${WHITE}15. 卸载/清理${NC}"
     echo -e "${CYAN}----------------------------------------------------${NC}"
     echo -e "${GREEN} 0. 退出${NC}"
     echo -e "${CYAN}====================================================${NC}"
@@ -292,6 +294,7 @@ handle_client_choice() {
         12) run_script "常用命令" "commands.sh" ;;
         13) run_script "更换XanMod内核" "kernel.sh" ;;
         14) run_script "网络优化" "optimize.sh" ;;
+        15) run_script "卸载/清理" "uninstall.sh" ;;
         0) exit 0 ;;
         *) echo -e "${RED}无效的选择${NC}" ;;
     esac
