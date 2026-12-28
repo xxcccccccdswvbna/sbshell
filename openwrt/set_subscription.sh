@@ -6,7 +6,7 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 CONFIG="/etc/sing-box/config.json"
-TEMPLATE_URL="https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/config_template/config_ref1nd_tproxy.json"
+TEMPLATE_URL="https://gh-proxy.com/https://raw.githubusercontent.com/xxcccccccdswvbna/sbshell/refs/heads/main/config_template/config_ref1nd_tproxy.json"
 
 SUB_URL="$1"
 if [ -z "$SUB_URL" ]; then
@@ -21,13 +21,8 @@ mkdir -p /etc/sing-box
 # 已有配置且含 providers: 只替换订阅链接; 否则下载模板生成
 if [ -f "$CONFIG" ] && grep -q '"providers"' "$CONFIG"; then
     cp "$CONFIG" "$CONFIG.bak"
-    # 只替换 providers 段内的 url, 避免误伤 urltest/rule_set 等其他 url 行
-    awk -v url="$SUB_URL" '
-        BEGIN { gsub(/&/, "\\\\&", url) }
-        /"providers"/ { inprov=1 }
-        inprov && !done && /"url": "http/ { sub(/"url": "http[^"]*"/, "\"url\": \"" url "\""); done=1 }
-        { print }
-    ' "$CONFIG" > "$CONFIG.tmp" && mv "$CONFIG.tmp" "$CONFIG"
+    ESCAPED=$(printf '%s' "$SUB_URL" | sed 's/[&|]/\\&/g')
+    sed -i "s|\"url\": \"http[^\"]*\"|\"url\": \"$ESCAPED\"|" "$CONFIG"
     echo -e "${CYAN}已更新订阅链接 (旧配置备份为 config.json.bak)${NC}"
 else
     [ -f "$CONFIG" ] && cp "$CONFIG" "$CONFIG.bak"
